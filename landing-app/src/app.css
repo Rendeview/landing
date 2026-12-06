@@ -1,0 +1,27 @@
+@import url("https://fonts.googleapis.com/css?family=Knewave&display=swap");
+@import url("https://fonts.googleapis.com/css?family=Inter&display=swap");
+
+@import "tailwindcss";
+@tailwind base;
+@tailwind utilities;
+@tailwind components;
+
+@source "node_modules/flowbite/**/*.js";
+@source "node_modules/flowbite/**/*.ts";
+
+:root {
+  --background-rgb: 214, 219, 220;
+  --foreground-rgb: 0, 0, 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background-rgb: 0, 0, 0;
+    --foreground-rgb: 255, 255, 255;
+  }
+}
+
+body {
+  background: rgb(var(--background-rgb));
+  color: rgb(var(--foreground-rgb));
+}

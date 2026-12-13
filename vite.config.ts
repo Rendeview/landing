@@ -9,12 +9,9 @@ export default defineConfig({
     solidStart(),
     tailwindcss(),
     nitro({
-      // baseURL: "/your-repo-name/", // Uncomment to match `base` above if deploying to a repo subpath
-      preset: "static",
-      prerender: {
-        crawlLinks: true,
-        routes: ["/"],
-      },
-    }),
+  preset: "node-server",   // was "static", which crashes the build
+  prerender: { crawlLinks: true, routes: ["/", "/about"] },
+}),
+    
   ],
 });

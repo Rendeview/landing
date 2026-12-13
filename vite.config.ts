@@ -8,9 +8,14 @@ export default defineConfig({
   plugins: [
     solidStart(),
     tailwindcss(),
-    nitro({
-  preset: "node-server",   // was "static", which crashes the build
-  prerender: { crawlLinks: true, routes: ["/", "/about"] },
+        nitro({
+      // "static" crashes the build (it has no server entry). "node-server" plus
+      // prerender still writes the full static site to .output/public.
+      preset: "node-server",
+      prerender: {
+        crawlLinks: true,
+        routes: ["/", "/about"],
+      },
 }),
     
   ],
